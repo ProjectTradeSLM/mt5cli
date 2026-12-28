@@ -53,7 +53,7 @@ def ensure_wine() -> str:
             "Wine not found on PATH. Install with:\n"
             "  sudo dpkg --add-architecture i386\n"
             "  sudo mkdir -p /etc/apt/keyrings\n"
-            "  wget -O /etc/apt/keyrines/winehq.key https://dl.winehq.org/wine-builds/winehq.key\n"
+            "  wget -O /etc/apt/keyrings/winehq.key https://dl.winehq.org/wine-builds/winehq.key\n"
             "  sudo apt-key add /etc/apt/keyrings/winehq.key\n"
             "  sudo add-apt-repository 'deb https://dl.winehq.org/wine-builds/ubuntu/ jammy main'\n"
             "  sudo apt update && sudo apt install --install-recommends winehq-stable\n"
@@ -65,7 +65,8 @@ def download_installer(dest: Path, url: str) -> None:
     """Stream-download the installer with progress."""
     log(f"Downloading MT5 installer from official server: {url}")
     dest.parent.mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(url) as resp, open(dest, "wb") as out:
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req) as resp, open(dest, "wb") as out:
         total = resp.headers.get("Content-Length")
         read = 0
         while True:
