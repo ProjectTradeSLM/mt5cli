@@ -100,15 +100,18 @@ def install(wine: str, installer: Path, prefix: str) -> None:
 
 
 def locate_terminal(prefix: str) -> Path | None:
-    """Guess where terminal.exe ended up."""
-    candidates = [
-        Path(prefix) / TERMINAL_REL_PATH,
-        Path(prefix) / "drive_c" / "Program Files" / "MetaTrader 5" / "terminal.exe",
-        Path(prefix) / "drive_c" / "Program Files (x86)" / "MetaTrader 5" / "terminal.exe",
-    ]
-    for c in candidates:
-        if c.exists():
-            return c
+    """Find terminal.exe / terminal64.exe under Program Files (MT5 installs 64-bit as terminal64.exe)."""
+    base = Path(prefix) / "drive_c" / "Program Files"
+    for exe_name in ("terminal.exe", "terminal64.exe"):
+        p = base / "MetaTrader 5" / exe_name
+        if p.exists():
+            return p
+    # Fallback: search for any terminal*.exe under Program Files
+    try:
+        for p in base.glob("MetaTrader*/terminal*.exe"):
+            return p
+    except Exception:
+        pass
     return None
 
 

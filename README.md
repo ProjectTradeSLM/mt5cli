@@ -21,7 +21,7 @@ mt5cli/
 
 2. Installs under Wine into a dedicated prefix.
 
-3. Post-install, `terminal.exe` lives under `<prefix>/drive_c/Program Files/MetaTrader 5/terminal.exe`.
+3. Post-install, `terminal64.exe` lives under `<prefix>/drive_c/Program Files/MetaTrader 5/terminal64.exe`.
 
 4. Drop `src/mql5/SidecarExecutor.mq5` (from the `Runners` repo) into that terminal's `MQL5/Experts/` folder, compile with MetaEditor, attach to a chart.
 
